@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Story</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+/* MAIN TITLE */
+.main-title {
+    font-size: 3em;
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px #fff, 0 0 40px #ff4d6d; }
+}
+
+/* SECTION */
+.section {
+    margin: 20px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+/* BOX STYLE */
+.box {
+    background: rgba(0,0,0,0.4);
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #ffe6eb;
+}
+
+/* STORY OUTPUT */
+#fullStory {
+    margin-top: 15px;
+    white-space: pre-line;
+}
+
+/* HEARTS */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart-fall {
+    position: absolute;
+    color: #ff4d6d;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10%); }
+    100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<h1 class="main-title">LOVE STORY ❤️</h1>
+
+<!-- INTRODUCTION -->
+<div class="section">
+    <div class="subtitle">Introduction about Love</div>
+
+    <div class="box">
+        Love is a powerful feeling that connects two hearts in a special way.
+    </div>
+
+    <div class="box">
+        It is built through trust, care, patience, and understanding.
+    </div>
+
+    <div class="box">
+        True love is not just about happiness, but also about standing together during difficult times.
+    </div>
+
+    <div class="box">
+        Love grows in small moments—through laughter, support, and genuine connection.
+    </div>
+</div>
+
+<!-- SHORT STORY -->
+<div class="section">
+    <div class="subtitle">The true Love Story </div>
+
+    <div class="box">
+        There were two peaple who met unexpectedly, but something about their connection felt different.
+        Their journey started with simple conversations that slowly turned into something meaningful.
+
+        <br><br>
+        <button onclick="showFullStory()">Start Love Story</button>
+
+        <div id="fullStory"></div>THE LOVE STORY OF ABDALLAH & KHAULA❤️‍🩹
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showFullStory() {
+    document.getElementById("bgMusic").play();
+
+    const story = `
+Abdallah was kind and thoughtful, always noticing the little things.
+Khaula had a calm strength and intelligence that made her unique.
+
+Their bond grew through laughter, deep conversations, and support.
+Even when challenges came, they stood by each other.
+
+Their love became something rare—
+not just feelings, but understanding and growth.
+
+In the end, they didn’t just fall in love...
+they became better because of each other.
+    `;
+
+    document.getElementById("fullStory").innerText = story;
+}
+
+/* HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-fall");
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+<div class="section">
+    <div class="subtitle">💌 Message about True Love</div>
+
+    <div class="box">
+        True love is not about perfection, but about acceptance.
+        It is choosing someone every day, even when things are not easy.
+
+        Real love is patient, kind, and understanding.
+        It does not give up easily, and it grows stronger with time.
+
+        When two hearts truly care for each other,
+        distance, challenges, and time cannot break their bond.
+
+        That is what makes love real... and everlasting. ❤️
+    </div>
+</div>
+</body>
+</html> Made by
+kingransen.og
